@@ -1,6 +1,6 @@
 const fs = require("fs");
 
-const command = process.argv [2];
+const command = process.argv[2];
 const text = process.argv[3];
 
 
@@ -31,4 +31,10 @@ if (command === "delete") {
     } else {
         console.log("Invalid task number.");
     }
+}
+
+if (command === "clear") {
+    tasks = [];
+    fs.writeFileSync("tasks.json", JSON.stringify(tasks));
+    console.log("Cleared!");
 }
